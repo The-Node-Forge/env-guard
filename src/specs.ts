@@ -147,7 +147,13 @@ export const url = <const O extends UrlOptions = UrlOptions>(
   spec(
     'url',
     (raw) => {
-      if (!URL.canParse(raw.trim())) invalid('must be a valid URL');
+      // URL accepts `localhost:3000` with `localhost:` as the scheme, so require `scheme://`
+      if (
+        !/^[a-z][a-z0-9+.-]*:\/\//i.test(raw.trim()) ||
+        !URL.canParse(raw.trim())
+      ) {
+        invalid('must be a valid URL like https://host');
+      }
       const { protocol } = new URL(raw.trim());
       const allowed = options?.protocols;
       if (allowed && !allowed.includes(protocol.slice(0, -1))) {
@@ -205,7 +211,7 @@ export const list = <const O extends ListOptions = ListOptions>(
         .map((item) => item.trim())
         .filter((item) => item !== ''),
     options ?? {},
-    `${JSON.stringify(separator)}-separated`,
+    `list separated by ${JSON.stringify(separator)}`,
     (value) => value.join(separator),
   ) as Spec<Output<string[], O>>;
 };
