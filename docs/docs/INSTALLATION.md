@@ -6,13 +6,12 @@ sidebar_position: 2
 
 ### Prerequisites
 
-- Node.js version X.X.X
-- npm or yarn
+- Node.js 22 or later (22.18+ to load a TypeScript schema file from the CLI)
 
-### Installation Steps
+### Install
 
 ```sh
-npm install package-name
+npm install @the-node-forge/env-guard
 ```
 
-For more details, see [USAGE.md](USAGE.md).
+For examples, see [Usage](USAGE.md).
