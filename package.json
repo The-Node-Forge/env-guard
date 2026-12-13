@@ -96,6 +96,6 @@
     "url": "https://github.com/The-Node-Forge/env-guard/issues"
   },
   "bin": {
-    "env-guard": "./dist/cjs/cli.js"
+    "env-guard": "./dist/esm/cli.js"
   }
 }
