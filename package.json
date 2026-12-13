@@ -1,8 +1,7 @@
 {
-  "name": "@the-node-forge/my-npm-package",
-  "version": "1.0.0",
-  "private": true,
-  "description": "A fully-configured TypeScript NPM package template with built-in CI/CD, automated tests, ESLint, Prettier, and Docusaurus documentation. Get started quickly with best practices for package development",
+  "name": "@the-node-forge/env-guard",
+  "version": "0.1.0",
+  "description": "Validate environment variables against a typed schema at startup, report every problem at once, and generate .env.example. Zero dependencies.",
   "type": "module",
   "exports": {
     ".": {
@@ -43,16 +42,26 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/The-Node-Forge/npm-template.git"
+    "url": "git+https://github.com/The-Node-Forge/env-guard.git"
   },
   "keywords": [
-    "express",
+    "env",
+    "environment",
+    "environment-variables",
+    "dotenv",
+    "config",
+    "configuration",
+    "validation",
+    "schema",
     "typescript",
-    "npm-package"
+    "typed",
+    "env-example",
+    "12factor",
+    "cli"
   ],
   "author": {
-    "name": "your name",
-    "url": "https://github.com/your-name"
+    "name": "Lanny MacMillan",
+    "url": "https://github.com/Lanny-MacMillan"
   },
   "license": "MIT",
   "engines": {
@@ -81,5 +90,12 @@
     "typedoc": "^0.28.20",
     "typedoc-plugin-markdown": "^4.14.1",
     "typescript": "^5.9.3"
+  },
+  "homepage": "https://the-node-forge.github.io/env-guard/",
+  "bugs": {
+    "url": "https://github.com/The-Node-Forge/env-guard/issues"
+  },
+  "bin": {
+    "env-guard": "./dist/esm/cli.js"
   }
 }

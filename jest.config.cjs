@@ -14,7 +14,8 @@ module.exports = {
       },
     ],
   },
-  collectCoverageFrom: ['src/**/*.ts'],
+  // cli.ts is the bin entry; tests/cli-e2e.test.ts runs it in a child process
+  collectCoverageFrom: ['src/**/*.ts', '!src/cli.ts'],
   coverageThreshold: {
     global: { statements: 95, branches: 90, functions: 95, lines: 95 },
   },

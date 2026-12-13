@@ -1,22 +1,37 @@
 ---
 title: Usage
-description: Basic example and config.
+description: Examples.
 sidebar_position: 3
 ---
 
-### Basic Example
+### Validate at startup
 
-```js
-const pkg = require('package-name');
-pkg.doSomething();
+```ts
+import { defineEnv, port, url, str } from '@the-node-forge/env-guard';
+
+export const env = defineEnv({
+  PORT: port({ default: 3000 }),
+  DATABASE_URL: url({ description: 'Postgres connection string' }),
+  API_KEY: str({ secret: true }),
+});
 ```
 
-### Configuration
+### Share the schema with the CLI
 
-```json
-{
-  "option": "value"
-}
+```ts
+// env.schema.ts
+import { defineSchema, port, url } from '@the-node-forge/env-guard';
+
+export default defineSchema({
+  PORT: port({ default: 3000 }),
+  DATABASE_URL: url({ example: 'postgres://localhost/app' }),
+});
 ```
 
-For API details, see [API_REFERENCE.md](API_REFERENCE.md).
+### CLI
+
+```sh
+npx env-guard check --env-file .env
+npx env-guard example
+npx env-guard example --check
+```

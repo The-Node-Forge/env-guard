@@ -1,42 +1,36 @@
 ---
 title: API Reference
-description: API parameters, returns, examples.
+description: Functions, options and errors.
 sidebar_position: 4
 ---
 
-### `functionName(param1, param2)`
+### `defineEnv(schema, { env?, nodeEnv? })`
 
-Description of function.
+Returns a frozen, typed object or throws `EnvError` with `issues`
+(`{ key, problem: 'missing' | 'invalid', message }[]`).
 
-**Parameters:**
+### `defineSchema(schema)`
 
-- `param1` - Type - Description
-- `param2` - Type - Description
+Returns the schema unchanged; use it to share a typed schema with the CLI.
 
-**Returns:**
+### `generateExample(schema)`
 
-- Return Type - Description
+Returns `.env.example` text.
 
-**Examples:**
+### Types
 
-```js
-functionName(arg1, arg2);
-```
+`str({ minLength, pattern })`, `num({ min, max })`, `int({ min, max })`, `port()`,
+`bool()`, `url({ protocols })`, `email()`, `oneOf(choices)`, `list({ separator })`,
+`json<T>()`.
 
-```js
-const { greet } = require('./packageName');
+### Common options
 
-console.log(greet('Charlie')); // Output: Hello, Charlie!
-```
+`default`, `devDefault`, `optional`, `description`, `example`, `secret`.
 
-```js
-import React from 'react';
-import { greet } from './packageName';
+### CLI
 
-const Greeting: React.FC<{ name: string }> = ({ name }) => {
-  return <h1>{greet(name)}</h1>;
-};
-
-export default Greeting;
-
-```
+| Command                                          | Exit codes                           |
+| ------------------------------------------------ | ------------------------------------ |
+| `env-guard check [--schema f] [--env-file f]...` | 0 ok, 1 invalid, 2 usage error       |
+| `env-guard example [--schema f] [--out f]`       | 0 written, 2 usage error             |
+| `env-guard example --check`                      | 0 up to date, 1 stale, 2 usage error |
